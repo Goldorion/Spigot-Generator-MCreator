@@ -11,7 +11,7 @@ website: ${settings.getWebsiteURL()}
 api-version: 26.1
 
 commands:
-  <#list w.getElementsOfType("command") as command>
-  ${command.getGeneratableElement().commandName}:
+  <#list types.commands as command>
+  ${command.commandName}:
     permission: ${command.getGeneratableElement().commandName}.use
   </#list>

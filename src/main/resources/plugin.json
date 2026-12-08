@@ -1,7 +1,7 @@
 {
   "id": "generator-spigot-${version}",
   "supportedversions": [
-    2026002
+    2026003
   ],
   "info": {
     "name": "Minecraft Spigot ${version} Generator",

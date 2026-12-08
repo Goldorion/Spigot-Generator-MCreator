@@ -13,7 +13,7 @@ This project is not official. It is not affiliated with the respective owners an
 * Procedures (Partial support)
 
 ## Information
-- Make sure you use MCreator 2026.2
+- Make sure you use MCreator 2026.3
 - Back up your workspace before updating to a newer version of the plugin.
 - Plugins also require [Spigot](https://getbukkit.org/download/spigot) to function properly.
 - 
