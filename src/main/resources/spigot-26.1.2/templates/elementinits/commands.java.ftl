@@ -1,6 +1,6 @@
 <#--
  # This file is part of Spigot-Generator-MCreator.
- # Copyright (C) 2020-2023, Goldorion, opensource contributors
+ # Copyright (C) 2020-2026, Goldorion, opensource contributors
  #
  # Spigot-Generator-MCreator is free software: you can redistribute it and/or modify
  # it under the terms of the GNU Lesser General Public License as published by
@@ -20,7 +20,7 @@ package ${package}.init;
 public class ${JavaModName}Commands {
 
 	public static void register(JavaPlugin plugin) {
-	    <#list commands as command>
+	    <#list types.bukkitcommands as command>
 			plugin.getCommand("${command.commandName}").setExecutor(new ${command.getModElement().getName()}());
 	    </#list>
 	}
