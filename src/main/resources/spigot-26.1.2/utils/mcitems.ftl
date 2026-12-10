@@ -30,7 +30,7 @@
         <#return mappedBlock?keep_before("/*@?*/") + "?" + mappedMCItemToItemStackCode(outputs?keep_before("/*@:*/"), amount)
             + ":" + mappedMCItemToItemStackCode(outputs?keep_after("/*@:*/"), amount) + ")">
     <#else>
-        <#return toItemStack("Material." + mappedBlock?upper_case, amount)>
+        <#return toItemStack(mappedBlock, amount)>
     </#if>
 </#function>
 
