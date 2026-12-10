@@ -1,5 +1,9 @@
 # Changelog
 
+## Next release
+- Added support for Bukkit UI
+- Added support for local and global session scopes for blockstate, entity, itemstack, logic, number and string variable types
+
 ## 1.2
 - Updated to MCreator 2026.2
 - Updated to Spigot 26.1.2
