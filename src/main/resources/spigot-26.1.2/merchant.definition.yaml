@@ -1,0 +1,7 @@
+templates:
+  - template: merchant.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/merchants/@NAMEMerchant.java"
+
+global_templates:
+  - template: elementinits/merchants.java.ftl
+    name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameMerchants.java"
