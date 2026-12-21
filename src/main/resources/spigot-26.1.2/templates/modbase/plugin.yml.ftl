@@ -14,13 +14,13 @@ commands:
   <#list types.bukkitcommands as command>
   ${command.commandName}:
   <#if command.description?has_content>
-    description: "${command.description}"
+	description: "${command.description}"
   </#if>
   <#if command.usage?has_content>
-    usage: "${command.usage}"
+	usage: "${command.usage}"
   </#if>
-    permission: ${command.permission}
+	permission: ${command.permission}
   <#if command.permissionMessage?has_content>
-    permission-message: "${command.permissionMessage}"
+	permission-message: "${command.permissionMessage}"
   </#if>
   </#list>

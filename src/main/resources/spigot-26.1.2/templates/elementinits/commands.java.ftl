@@ -20,9 +20,9 @@ package ${package}.init;
 public class ${JavaModName}Commands {
 
 	public static void register(JavaPlugin plugin) {
-	    <#list types.bukkitcommands as command>
+		<#list types.bukkitcommands as command>
 			plugin.getCommand("${command.commandName}").setExecutor(new ${command.getModElement().getName()}());
-	    </#list>
+		</#list>
 	}
 }
 <#-- @formatter:on -->

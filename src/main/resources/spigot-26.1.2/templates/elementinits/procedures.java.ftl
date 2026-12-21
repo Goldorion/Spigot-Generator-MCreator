@@ -20,9 +20,9 @@ package ${package}.init;
 public class ${JavaModName}Procedures {
 
 	public static void register(JavaPlugin plugin) {
-	    <#list types.procedures as procedure>
+		<#list types.procedures as procedure>
 			plugin.getServer().getPluginManager().registerEvents(new ${procedure.getModElement().getName()}Procedure(), plugin);
-	    </#list>
+		</#list>
 	}
 }
 <#-- @formatter:on -->
