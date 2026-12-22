@@ -1,18 +1,6 @@
-<#function mappedBlockToBlockStateCode mappedBlock>
-	<#if mappedBlock?starts_with("/*@BlockState*/")>
-		<#return mappedBlock?replace("/*@BlockState*/","")>
-	<#elseif mappedBlock?contains("/*@?*/")>
-		<#assign outputs = mappedBlock?keep_after("/*@?*/")?keep_before_last(")")>
-		<#return mappedBlock?keep_before("/*@?*/") + "?" + mappedBlockToBlockStateCode(outputs?keep_before("/*@:*/"))
-			+ ":" + mappedBlockToBlockStateCode(outputs?keep_after("/*@:*/")) + ")">
-	<#else>
-		<#return mappedBlockToBlock(mappedBlock) + ".getState()">
-	</#if>
-</#function>
-
 <#function mappedBlockToBlock mappedBlock>
 	<#if mappedBlock?starts_with("/*@BlockState*/")>
-		<#return mappedBlock?replace("/*@BlockState*/","") + ".getBlock()">
+		<#return mappedBlock?replace("/*@BlockState*/","")>
 	<#elseif mappedBlock?contains("/*@?*/")>
 		<#assign outputs = mappedBlock?keep_after("/*@?*/")?keep_before_last(")")>
 		<#return mappedBlock?keep_before("/*@?*/") + "?" + mappedBlockToBlock(outputs?keep_before("/*@:*/"))

@@ -1,0 +1,1 @@
+/*@float*/(${input$entity} instanceof HumanEntity _human ? _human.getAttackCooldown() : 0F)

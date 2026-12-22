@@ -1,0 +1,1 @@
+${JavaModName}.plugin.getLogger().${field$message_type}(${input$message});

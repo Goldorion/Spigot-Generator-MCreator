@@ -1,8 +1,8 @@
-<#function toResourceLocation string>
+<#function toIdentifier string>
 	<#if string?matches('"[^+]*"')>
-		<#return "new NamespacedKey(" + string?lower_case + ")">
+		<#return "NamespacedKey.fromString(" + string?lower_case + ")">
 	<#else>
-		<#return "new NamespacedKey((" + string + ").toLowerCase(java.util.Locale.ENGLISH))">
+		<#return "NamespacedKey.fromString((" + string + ").toLowerCase(java.util.Locale.ENGLISH))">
 	</#if>
 </#function>
 
