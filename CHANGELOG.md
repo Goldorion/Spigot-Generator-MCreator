@@ -8,6 +8,7 @@
   item cooldown, Has item cooldown, Set item cooldown, Set item damages, Is item damaged, Is item damageable, Get item
   damage, Get item max damage, Get food value, Get saturation value, Is itemstack empty, Item entity to itemstack,
   Itemstack to item
+- [#41] Added support for Set block at location 
 
 ## 1.2
 - Updated to MCreator 2026.2
