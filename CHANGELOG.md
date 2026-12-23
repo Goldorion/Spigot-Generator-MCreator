@@ -1,6 +1,6 @@
 # Changelog
 
-## Next release
+## 2.0
 - Updated to MCreator 2026.3
 - Added support for Bukkit UI
 - Added support for local and global session scopes for blockstate, entity, itemstack, logic, number and string variable
@@ -11,7 +11,7 @@
   damage, Get item max damage, Get food value, Get saturation value, Is itemstack empty, Item entity to itemstack,
   Itemstack to item
 - Added support for new block and blockstates procedure blocks: Is fluid, Is block water loggable, Remove block, Remove
-  block and drop, Block item to item, blockstates from dependency,
+  block and drop, Block item to item, blockstates from dependency
 - Added damage type procedure blocks: Damage source from type, Damage source from type and causing entity, Damage source
   from type with direct entity and causing entity, Damage source get direct entity, Damage source get causing entity,
   Damage source get food exhaustion, Damage source is indirect, Is damage equal to, Damage source scales with difficulty

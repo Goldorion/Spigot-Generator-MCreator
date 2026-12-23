@@ -9,11 +9,14 @@ This project is not official. It is not affiliated with the respective owners an
 **The current targeted Minecraft version is 26.1.2.**
 
 ## Features
-* Commands (Old system only)
+* Commands (Bukkit UI)
+* Merchants (Bukkit UI)
 * Procedures (Partial support)
+* Bukkit Inventories (Bukkit UI)
 
 ## Information
 - Make sure you use MCreator 2026.3
+- Bukkit UI plugin is now mandatory
 - Back up your workspace before updating to a newer version of the plugin.
 - Plugins also require [Spigot](https://getbukkit.org/download/spigot) to function properly.
 - 
