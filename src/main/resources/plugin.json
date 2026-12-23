@@ -9,6 +9,7 @@
     "description": "A Spigot Generator",
     "author": "Goldorion",
     "credits": "Thank you to all contributors and supporters on Ko-fi",
+    "dependencies": [ "bukkit-ui" ],
     "updateJSONURL": "https://raw.githubusercontent.com/Goldorion/Spigot-Generator-MCreator/${version}/update.json",
     "pluginPageID": 64516
   }

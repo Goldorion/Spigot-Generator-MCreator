@@ -18,15 +18,15 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public class ${JavaModName} extends JavaPlugin {
 
-    public static JavaPlugin plugin;
+	public static JavaPlugin plugin;
 	public static Server server;
 
 	@Override
 	public void onEnable() {
-	    plugin = this;
+		plugin = this;
 		server = this.getServer();
 
-		<#if types.commands?has_content>${JavaModName}Commands.register(this);</#if>
+		<#if types.bukkitcommands?has_content>${JavaModName}Commands.register(this);</#if>
 		<#if types.procedures?has_content>${JavaModName}Procedures.register(this);</#if>
 	}
 

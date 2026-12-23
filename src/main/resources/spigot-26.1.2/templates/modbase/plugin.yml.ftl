@@ -11,7 +11,16 @@ website: ${settings.getWebsiteURL()}
 api-version: 26.1
 
 commands:
-  <#list types.commands as command>
+  <#list types.bukkitcommands as command>
   ${command.commandName}:
-    permission: ${command.getGeneratableElement().commandName}.use
+  <#if command.description?has_content>
+    description: "${command.description}"
+  </#if>
+  <#if command.usage?has_content>
+    usage: "${command.usage}"
+  </#if>
+    permission: ${command.permission}
+  <#if command.permissionMessage?has_content>
+    permission-message: "${command.permissionMessage}"
+  </#if>
   </#list>

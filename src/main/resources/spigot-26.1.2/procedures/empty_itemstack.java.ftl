@@ -1,0 +1,1 @@
+/*@ItemStack*/new ItemStack(Material.AIR)

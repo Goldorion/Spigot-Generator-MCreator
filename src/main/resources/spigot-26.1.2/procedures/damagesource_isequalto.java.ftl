@@ -1,0 +1,1 @@
+(${input$damagesource}.getDamageType() == ${generator.map(field$damagetype, "damagesources")})

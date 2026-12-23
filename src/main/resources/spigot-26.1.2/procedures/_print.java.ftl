@@ -1,0 +1,1 @@
+${JavaModName}.plugin.getLogger().info(${opt.removeParentheses(value)});

@@ -1,6 +1,6 @@
 <#--
  # This file is part of Spigot-Generator-MCreator.
- # Copyright (C) 2020-2023, Goldorion, opensource contributors
+ # Copyright (C) 2020-2026, Goldorion, opensource contributors
  #
  # Spigot-Generator-MCreator is free software: you can redistribute it and/or modify
  # it under the terms of the GNU Lesser General Public License as published by
@@ -26,7 +26,7 @@ public class ${name} implements CommandExecutor {
 
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
-		if(label.equalsIgnoreCase("${data.commandName}") && sender.hasPermission("${data.commandName}.use")) {
+		if(label.equalsIgnoreCase("${data.commandName}") && sender.hasPermission("${data.permission}") <#if data.requiresOp>&& sender.isOp()</#if>) {
 			double x = 0;
 			double y = 0;
 			double z = 0;
@@ -35,25 +35,40 @@ public class ${name} implements CommandExecutor {
 
 			World world = null;
 
-			if (sender instanceof Entity) {
-				entity = (Entity) sender;
+			boolean isEntity = false;
+			boolean isCommandBlock = false;
+			boolean isConsole = false;
 
+			if (sender instanceof Entity) {
+				isEntity = true;
+
+				entity = (Entity) sender;
 				x = entity.getLocation().getX();
 				y = entity.getLocation().getX();
 				z = entity.getLocation().getX();
-
 				world = entity.getWorld();
-
-
 			} else if (sender instanceof BlockCommandSender) {
+				isCommandBlock = true;
+
 				x = ((BlockCommandSender) sender).getBlock().getLocation().getX();
 				y = ((BlockCommandSender) sender).getBlock().getLocation().getX();
 				z = ((BlockCommandSender) sender).getBlock().getLocation().getX();
-
 				world = ((BlockCommandSender) sender).getBlock().getWorld();
+			} else {
+				isConsole = true;
 			}
 
-			${argscode}
+			HashMap<String, String> cmdparams = new HashMap<>();
+			int[] index = {-1};
+			Arrays.stream(args).forEach(param -> {
+				if (index[0] >= 0)
+					cmdparams.put(Integer.toString(index[0]), param);
+				index[0]++;
+			});
+
+			<#if hasProcedure(data.onCommandExecuted)>
+			<@procedureOBJToCode data.onCommandExecuted/>
+			</#if>
 
 			return true;
 		}

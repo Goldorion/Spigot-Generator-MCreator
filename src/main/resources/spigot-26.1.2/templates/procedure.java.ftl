@@ -71,6 +71,8 @@ public class ${name}Procedure implements Listener{
 		${procedurecode}
 	}
 
+	${extra_templates_code}
+
 }
 
 </#compress>

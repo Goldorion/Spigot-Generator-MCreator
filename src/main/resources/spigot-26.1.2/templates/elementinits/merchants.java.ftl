@@ -1,6 +1,6 @@
 <#--
  # This file is part of Spigot-Generator-MCreator.
- # Copyright (C) 2020-2023, Goldorion, opensource contributors
+ # Copyright (C) 2020-2026, Goldorion, opensource contributors
  #
  # Spigot-Generator-MCreator is free software: you can redistribute it and/or modify
  # it under the terms of the GNU Lesser General Public License as published by
@@ -17,14 +17,19 @@
 <#-- @formatter:off -->
 package ${package}.init;
 
-import org.bukkit.enchantments.Enchantment;
+public class ${JavaModName}Merchants {
 
-public class ${JavaModName}Enchantments {
+	<#list types.merchants as merchant>
+		public static MerchantInventoryViewBuilder<MerchantView> ${merchant.getModElement().getRegistryNameUpper()} = ${merchant.getModElement().getName()}Merchant.createMerchant();
+	</#list>
 
-	public static void register() {
-	    <#list enchantments as enchantment>
-	        Enchantment.registerEnchantment(new ${enchantment.getModElement().getName()}Enchantment());
-	    </#list>
+	public static MerchantRecipe newRecipe(ItemStack item1, ItemStack item2, ItemStack result, int maxUses, boolean experienceReward, float priceMultiplier) {
+		MerchantRecipe recipe = new MerchantRecipe(result, 0, maxUses, experienceReward, 0, priceMultiplier);
+        recipe.addIngredient(item1);
+        if (item2 != null)
+            recipe.addIngredient(item2);
+
+        return recipe;
 	}
 }
 <#-- @formatter:on -->

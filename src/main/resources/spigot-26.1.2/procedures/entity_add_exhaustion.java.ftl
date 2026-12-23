@@ -1,0 +1,1 @@
+if (${input$entity} instanceof HumanEntity _human) _human.setExhaustion(${opt.toFloat(input$amount)});

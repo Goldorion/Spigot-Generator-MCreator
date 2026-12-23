@@ -1,6 +1,2 @@
-(new Object(){
-	public String getText(){
-		String param = (String) cmdparams.get("${field$paramid}");
-		return param != null ? param : "";
-	}
-}.getText())
+<@addTemplate file="utils/command/get_command_parameter.java.ftl"/>
+(getCommandParameter(cmdparams, "${field$paramid}"))
