@@ -26,7 +26,7 @@ public class ${JavaModName} extends JavaPlugin {
 		plugin = this;
 		server = this.getServer();
 
-		<#if types.bukkitcommands?has_content>${JavaModName}Commands.register(this);</#if>
+		<#if types.commands?has_content>${JavaModName}Commands.register(this);</#if>
 		<#if types.procedures?has_content>${JavaModName}Procedures.register(this);</#if>
 	}
 

@@ -23,8 +23,10 @@ class Globals {
     private static final def ARCHIVE_NAME = "generator-spigot-26.1.2" // The name of the exported file
 
     // You can change the root folder of your OS if you have a custom installation
-    public static final def MCREATOR_ROOT_FOLDER_WINDOWS = "C:/Program Files/Pylo/MCreator" // Default path on Windows
-    public static def MCREATOR_ROOT_FOLDER_MAC_LINUX = "/Applications/MCreator.app/Contents/MacOS/mcreator" // Default path on macOS and Linux
+    private static final def MCREATOR_ROOT_FOLDER_WINDOWS = "C:/Program Files/Pylo/MCreator" // Default path on Windows
+    private static def MCREATOR_ROOT_FOLDER_MAC = "/Applications/MCreator.app/Contents/MacOS/mcreator" // Default path on macOS
+    private static def MCREATOR_ROOT_FOLDER_LINUX = getUserHome() + "/Apps/MCreator/mcreator.sh" // Default path on Linux
+    // Default path on Linux
 
     static def getArchiveName() {
         return ARCHIVE_NAME + ".zip"
@@ -36,6 +38,19 @@ class Globals {
 
     static String getUserHome() {
         return System.getProperty("user.home") //user.name is the name of the pc, not the name of the directory
+    }
+
+    static boolean isNonWindowsOS() {
+        return !getOSName().contains("windows")
+    }
+
+    static String getMCreatorFolder() {
+        if (getOSName().contains("windows"))
+            return MCREATOR_ROOT_FOLDER_WINDOWS
+        else if (getOSName().contains('linux'))
+            return MCREATOR_ROOT_FOLDER_LINUX
+        else
+            return MCREATOR_ROOT_FOLDER_MAC
     }
 }
 
@@ -78,25 +93,25 @@ tasks.register('runMCreator') {
                 tasks.named('runMCreatorFromCMD').get().exec()
             } catch (IOException e) {
                 //noinspection GroovyAssignabilityCheck
-                throw new RuntimeException("Could not launch MCreator! Please make sure you have installed it to " + Globals.MCREATOR_ROOT_FOLDER_WINDOWS, e)
+                throw new RuntimeException("Could not launch MCreator! Please make sure you have installed it to " + Globals.getMCreatorFolder(), e)
             }
-        } else if (Globals.getOSName().contains('mac') || Globals.getOSName().contains('OS X') || Globals.getOSName().contains('linux')) {
+        } else if (Globals.isNonWindowsOS()) {
             try {
-                ProcessBuilder builder = new ProcessBuilder(Globals.MCREATOR_ROOT_FOLDER_MAC_LINUX)
+                ProcessBuilder builder = new ProcessBuilder(Globals.getMCreatorFolder())
                 builder.redirectOutput(ProcessBuilder.Redirect.INHERIT)
                 builder.redirectError(ProcessBuilder.Redirect.INHERIT)
                 builder.start()
             } catch (IOException e) {
                 //noinspection GroovyAssignabilityCheck
-                throw new RuntimeException("Could not launch MCreator! Please make sure you have installed it to " + Globals.MCREATOR_ROOT_FOLDER_MAC_LINUX, e)
+                throw new RuntimeException("Could not launch MCreator! Please make sure you have installed it to " + Globals.getMCreatorFolder(), e)
             }
         }
     }
-}
+    }
 
 //For Gradle 9
 tasks.register('runMCreatorFromCMD', Exec) {
-    workingDir Globals.MCREATOR_ROOT_FOLDER_WINDOWS
+    workingDir Globals.getMCreatorFolder()
     commandLine 'cmd', '/c', 'mcreator.exe'
     standardOutput = System.out
     errorOutput = System.err
@@ -120,19 +135,21 @@ static def installPlugin(String path, String separator) {
 }
 
 subprojects { subproject ->
-    subproject.plugins.withType(JavaPlugin) {
-        test {
-            useJUnitPlatform()
-            include '**/GeneratorsTest.class'
+    subproject.plugins.withType(JavaPlugin).tap {
+        configureEach {
+            test {
+                useJUnitPlatform()
+                include '**/GeneratorsTest.class'
 
-            dependsOn rootProject.processResources
-            dependsOn rootProject.jar
+                dependsOn rootProject.processResources
+                dependsOn rootProject.jar
 
-            environment("MCREATOR_PLUGINS_FOLDER", new File(rootProject.projectDir, "/build/libs"))
-            environment("MCREATOR_PLUGINS_DEV", "")
-            environment("MCREATOR_TEST_GENERATORS", "fabric-${version}")
+                environment("MCREATOR_PLUGINS_FOLDER", new File(rootProject.projectDir, "/build/libs"))
+                environment("MCREATOR_PLUGINS_DEV", "")
+                environment("MCREATOR_TEST_GENERATORS", "spigot-${version}")
 
-            workingDir = mcreator_path
+                workingDir = mcreator_path
+            }
         }
     }
 }
