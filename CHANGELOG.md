@@ -1,6 +1,7 @@
 # Changelog
 
 ## Next release
+- Updated to MCreator 2026.3
 - Added support for Bukkit UI
 - Added support for local and global session scopes for blockstate, entity, itemstack, logic, number and string variable
   types
@@ -17,6 +18,7 @@
 - Added entity procedure blocks: Deal damage to entity, Add food exhaustion to entity, Add recipe to player, Get attack
   cooldown of player
 - Added misc procedure blocks: Print text, Print in console
+- Improved the generated code of the Get command parameter procedure block
 - [#41] Added support for Set block at location
 
 ## 1.2
